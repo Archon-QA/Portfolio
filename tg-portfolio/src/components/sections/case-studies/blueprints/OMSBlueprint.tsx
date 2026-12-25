@@ -1,3 +1,4 @@
+
 import {
   ArchitectureCard,
   ArchitectureCanvas,
@@ -8,12 +9,10 @@ import { omsBlueprintData } from "./omsBlueprintData";
 export default function OMSBlueprint() {
   return (
     <ArchitectureCard
-      title="Enterprise Order Flow"
-      description="High-level representation of a social commerce order flowing through partner platforms into IBM Sterling OMS before downstream enterprise processing."
+      title="Enterprise Order Management Architecture"
+      description="A high-level view of global partner integrations through IBM Integration Bus into Omni, with inventory and fulfillment processing, outbound order status updates, and downstream SAP integration through TIBCO."
     >
-      <ArchitectureCanvas
-        data={omsBlueprintData}
-      />
+      <ArchitectureCanvas data={omsBlueprintData} />
     </ArchitectureCard>
   );
 }

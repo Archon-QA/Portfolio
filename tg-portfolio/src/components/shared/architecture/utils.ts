@@ -37,6 +37,10 @@ function pathFrom(points: readonly Point[]): string {
     .join(" ");
 }
 
+/**
+ * Creates a shared trunk and branches for connections
+ * originating from the same stage.
+ */
 export function getBranchGroup(
   stageBounds: Readonly<Record<string, StageBounds>>,
   connections: readonly BlueprintConnection[]
@@ -84,35 +88,77 @@ export function getBranchGroup(
   const last = destinations[destinations.length - 1].bounds;
 
   const sourceBottom = source.y + source.height;
+
   const destinationTop = Math.min(
     ...destinations.map(({ bounds }) => bounds.y)
   );
 
   const availableGap = destinationTop - sourceBottom;
 
-  // Keep the junction between the source and destination nodes.
   const junctionY =
-    sourceBottom +
-    Math.max(12, availableGap * 0.45);
+    sourceBottom + Math.max(12, availableGap * 0.45);
 
   return {
     key: sourceId,
+
     trunkPath: pathFrom([
-      { x: sourceCenter.x, y: sourceBottom },
-      { x: sourceCenter.x, y: junctionY },
+      {
+        x: sourceCenter.x,
+        y: sourceBottom,
+      },
+      {
+        x: sourceCenter.x,
+        y: junctionY,
+      },
     ]),
+
     branchPath: pathFrom([
-      { x: getCenter(first).x, y: junctionY },
-      { x: getCenter(last).x, y: junctionY },
+      {
+        x: getCenter(first).x,
+        y: junctionY,
+      },
+      {
+        x: getCenter(last).x,
+        y: junctionY,
+      },
     ]),
+
     destinationPaths: destinations.map(
       ({ connection, bounds }) => ({
         key: `${connection.from}->${connection.to}`,
         path: pathFrom([
-          { x: getCenter(bounds).x, y: junctionY },
-          { x: getCenter(bounds).x, y: bounds.y },
+          {
+            x: getCenter(bounds).x,
+            y: junctionY,
+          },
+          {
+            x: getCenter(bounds).x,
+            y: bounds.y,
+          },
         ]),
       })
     ),
   };
+}
+
+/**
+ * Creates a direct connection between two stages.
+ */
+export function getDirectConnection(
+  source: StageBounds,
+  target: StageBounds
+): string {
+  const sourceCenter = getCenter(source);
+  const targetCenter = getCenter(target);
+
+  return pathFrom([
+    {
+      x: sourceCenter.x,
+      y: source.y + source.height,
+    },
+    {
+      x: targetCenter.x,
+      y: target.y,
+    },
+  ]);
 }

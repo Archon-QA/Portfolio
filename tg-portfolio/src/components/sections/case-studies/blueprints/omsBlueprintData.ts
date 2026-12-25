@@ -5,62 +5,86 @@ export const omsBlueprintData: BlueprintGraphData = {
   stages: [
     {
       id: "partner-platform",
-      title: "Partner Platform",
-      subtitle: "Social Commerce",
+      title: "Partner Platforms",
+      subtitle: "Global Commerce Channels",
       row: 1,
-      column: 2,
+      column: 3,
       state: "completed",
     },
     {
-      id: "tradebyte",
-      title: "Tradebyte",
-      subtitle: "Middleware",
+      id: "integrator-network",
+      title: "Integrator Network",
+      subtitle: "Tradebyte + Regional Integrators",
       row: 2,
-      column: 2,
+      column: 3,
       state: "completed",
     },
     {
-      id: "sterling-oms",
-      title: "IBM Sterling OMS",
-      subtitle: "Order Management",
+      id: "iib",
+      title: "IBM Integration Bus",
+      subtitle: "Inbound / Outbound Middleware",
       row: 3,
-      column: 1,
-      state: "active",
+      column: 3,
+      state: "completed",
     },
     {
-      id: "inventory-validation",
-      title: "Inventory Validation",
-      subtitle: "Inventory Processing",
-      row: 3,
+      id: "omni",
+      title: "Omni",
+      subtitle: "Order Management & Processing",
+      row: 4,
       column: 3,
       state: "active",
     },
     {
-      id: "catalog-validation",
-      title: "Catalog Validation",
-      subtitle: "Product Data",
-      row: 3,
-      column: 5,
+      id: "inventory",
+      title: "Inventory",
+      subtitle: "Inventory Processing",
+      row: 5,
+      column: 2,
       state: "active",
+    },
+    {
+      id: "fulfillment",
+      title: "Fulfillment",
+      subtitle: "Order Fulfillment",
+      row: 5,
+      column: 4,
+      state: "active",
+    },
+    {
+      id: "tibco",
+      title: "TIBCO",
+      subtitle: "Downstream Integration",
+      row: 6,
+      column: 3,
+      state: "completed",
+    },
+    {
+      id: "sap",
+      title: "SAP",
+      subtitle: "Downstream Enterprise Systems",
+      row: 7,
+      column: 3,
+      state: "completed",
     },
   ],
 
   connections: [
-    {
-      from: "partner-platform",
-      to: "tradebyte",
-    },
-    {
-      from: "tradebyte",
-      to: "sterling-oms",
-    },
-    {
-      from: "tradebyte",
-      to: "inventory-validation",
-    },
-    {
-      from: "tradebyte",
-      to: "catalog-validation",
-    },
+    // Inbound order flow
+    { from: "partner-platform", to: "integrator-network" },
+    { from: "integrator-network", to: "iib" },
+    { from: "iib", to: "omni" },
+
+    // Omni operational branches
+    { from: "omni", to: "inventory" },
+    { from: "omni", to: "fulfillment" },
+
+    // Outbound order status updates
+    { from: "omni", to: "iib" },
+    { from: "iib", to: "partner-platform" },
+
+    // Downstream order processing
+    { from: "omni", to: "tibco" },
+    { from: "tibco", to: "sap" },
   ],
 };
